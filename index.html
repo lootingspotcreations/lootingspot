@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOOTINGSPOT CREATIONS</title>
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f6f8ff;
+  margin: 0;
+}
+header {
+  background: #ff6600;
+  color: white;
+  padding: 20px;
+  font-size: 26px;
+  text-align: center;
+}
+#categories {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px;
+  background: white;
+}
+#categories button {
+  background: #ff6600;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+#categories button:hover {
+  background: #cc5200;
+}
+.grid {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px,1fr));
+  gap: 15px;
+}
+.product {
+  background: white;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  text-align: center;
+}
+.product img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.buy-btn {
+  margin-top: 8px;
+  background: #ff6600;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+.buy-btn:hover {
+  background: #cc5200;
+}
+
+#orderForm {
+  max-width: 480px;
+  margin: 20px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  display: none;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+#orderForm input, #orderForm select, #orderForm textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+#orderForm button {
+  background: #ff6600;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 25px;
+  width: 100%;
+  margin-top: 20px;
+  font-size: 17px;
+}
+</style>
+</head>
+<body>
+
+<header>🛒 LOOTINGSPOT CREATIONS</header>
+
+<div id="categories">
+  <button data-cat="Linen">Linen</button>
+  <button data-cat="Cotton">Cotton</button>
+  <button data-cat="Checked">Checked</button>
+  <button data-cat="Denim">Denim</button>
+  <button data-cat="Jeans">Jeans</button>
+  <button data-cat="Formal">Formal</button>
+  <button data-cat="T-Shirt">T-Shirts</button>
+  <button data-cat="shoes">Shoes</button>
+  <button data-cat="all">All</button>
+</div>
+
+<section id="shopSection">
+  <h2 style="text-align:center;">Our Products</h2>
+  <div class="grid" id="productsGrid"></div>
+</section>
+
+<form id="orderForm">
+  <h2>Order Form</h2>
+
+  <label>Product</label>
+  <input id="productName" readonly>
+
+  <label>Color</label>
+  <input id="productColor" readonly>
+
+  <label>Size</label>
+
+  <select id="clothSizes" style="display:none;">
+    <option disabled selected>Select Size</option>
+    <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+  </select>
+
+  <select id="shoeSizes" style="display:none;">
+    <option disabled selected>Select Shoe Size</option>
+    <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option>
+  </select>
+
+  <label>Price ₹</label>
+  <input id="price" readonly>
+
+  <label>Full Name</label>
+  <input id="name" required>
+
+  <label>Address</label>
+  <textarea id="address" required></textarea>
+
+  <label>Phone</label>
+  <input id="phone" required>
+
+  <label>Email</label>
+  <input id="email">
+
+  <label>Payment</label>
+  <select id="paymentMethod">
+    <option value="COD">Cash on Delivery</option>
+    <option value="Online">Online Payment</option>
+  </select>
+
+  <button type="submit">Confirm Order</button>
+</form>
+
+<script>
+// PRODUCT LIST
+const products = [
+  // Linen Shirts
+  {name:"Linen Shirt", color:"Beige", img:"beigelinean.jpg", prices:{S:545,M:545,L:448,XL:545,XXL:899}},
+  {name:"Linen Shirt", color:"Black", img:"blacklinean.jpg", prices:{S:699,M:545,L:546,XL:545,XXL:899}},
+  {name:"Linen Shirt", color:"Brown", img:"brownlinean.jpg", prices:{S:545,M:545,L:545,XL:545,XXL:899}},
+  {name:"Linen Shirt", color:"Red", img:"redlinean.jpg", prices:{S:545,M:545,L:545,XL:545,XXL:545}},
+  {name:"Linen Shirt", color:"Cream Blue", img:"bluelinean.jpg", prices:{S:545,M:545,L:699,XL:545,XXL:545}},
+  {name:"Linen Shirt", color:"Yellow", img:"yellowlinean.jpg", prices:{S:545,M:545,L:545,XL:545,XXL:545}},
+  {name:"Linen Shirt", color:"White", img:"whitelinean.jpg", prices:{S:545,M:545,L:550,XL:545,XXL:545}},
+  {name:"Linen Shirt", color:"Grey", img:"greylinean.jpg", prices:{S:545,M:545,L:550,XL:545,XXL:545}},
+  {name:"Linen Shirt", color:"Peach", img:"peachlinean.jpg", prices:{S:545,M:545,L:545,XL:550,XXL:699}},
+  
+  // Cotton Shirts
+  {name:"Cotton Shirt", color:"Black", img:"blackcotton.jpg", prices:{S:693,M:693,L:693,XL:693,XXL:693}},
+  {name:"Cotton Shirt", color:"Blue", img:"bluecotton.jpg", prices:{S:719,M:519,L:756,XL:756,XXL:756}},
+  {name:"Cotton Shirt", color:"Green", img:"greencotton.jpg", prices:{S:519,M:742,L:742,XL:519,XXL:519}},
+  {name:"Cotton Shirt", color:"White", img:"whitecotton.jpg", prices:{S:742,M:742,L:742,XL:742,XXL:742}},
+  {name:"Cotton Shirt", color:"Pink", img:"pinkcotton.jpg", prices:{S:738,M:738,L:738,XL:738,XXL:738}},
+  {name:"Cotton Shirt", color:"Teal", img:"tealcotton.jpg", prices:{S:707,M:707,L:707,XL:707,XXL:707}},
+
+  // Checked Shirts
+  {name:"Checked Shirt", color:"Brown", img:"brownchecked.jpg", prices:{S:448,M:448,L:448,XL:448,XXL:448}},
+  {name:"Checked Shirt", color:"Blue", img:"bluechecked.jpg", prices:{S:448,M:448,L:448,XL:448,XXL:448}},
+
+  // Denim Shirts
+  {name:"Denim Shirt", color:"Blue", img:"darkbluedenim.jpg", prices:{S:430,M:419,L:426,XL:428,XXL:699}},
+  {name:"Denim Shirt", color:"Black", img:"blackdenim2.jpg", prices:{S:426,M:426,L:426,XL:432,XXL:699}},
+  {name:"Denim Shirt", color:"Grey", img:"greydenim2.jpg", prices:{S:428,M:428,L:428,XL:470,XXL:699}},
+  {name:"Denim Shirt", color:"Sky Blue", img:"lighybluedenim.jpg", prices:{S:432,M:426,L:426,XL:428,XXL:699}},
+
+  // Jeans
+  {name:"Jeans", color:"Black", img:"blackjean.jpg", prices:{S:501,M:501,L:501,XL:501,XXL:999}},
+  {name:"Jeans", color:"White", img:"whitejean.jpg", prices:{S:407,M:433,L:999,XL:450,XXL:407}},
+  {name:"Jeans", color:"Sky Blue", img:"skybluejean.jpg", prices:{S:483,M:445,L:485,XL:467,XXL:519}},
+
+  // Formal Pants
+  {name:"Formal Pant", color:"Beige", img:"beigeformal.jpg", prices:{S:509,M:509,L:509,XL:509,XXL:509}},
+  {name:"Formal Pant", color:"Black", img:"blackformal.jpg", prices:{S:509,M:509,L:509,XL:509,XXL:509}},
+  {name:"Formal Pant", color:"White", img:"whiteformal.jpg", prices:{S:509,M:809,L:999,XL:809,XXL:809}},
+  {name:"Formal Pant", color:"Steel Grey", img:"steelgrey.jpg", prices:{S:509,M:509,L:509,XL:509,XXL:509}},
+  {name:"Formal Pant", color:"Slate Grey", img:"slategrey.jpg", prices:{S:509,M:509,L:509,XL:509,XXL:509}},
+
+  // Hoodies
+  {name:"Hoodie", color:"Red", img:"redhoodie.jpg", prices:{S:999,M:450,L:450,XL:450,XXL:999}},
+  {name:"Hoodie", color:"Black", img:"blackhoodie.jpg", prices:{S:999,M:450,L:450,XL:450,XXL:999}},
+  {name:"Hoodie", color:"Peach", img:"peachhoodie.jpg", prices:{S:999,M:450,L:999,XL:450,XXL:999}},
+  {name:"Hoodie", color:"Sky Blue", img:"skyblue.jpg", prices:{S:999,M:450,L:450,XL:450,XXL:999}},
+
+  // T-Shirts
+  {name:"T-Shirt Boys Good Times", color:"Multi", img:"boys1.jpg", prices:{S:331,M:999,L:316,XL:331,XXL:333}},
+  {name:"T-Shirt Dragon Print", color:"Multi", img:"dragon1.jpg", prices:{S:999,M:999,L:999,XL:335,XXL:308}},
+  {name:"T-Shirt Teddy Print", color:"Multi", img:"teddy1.jpg", prices:{S:326,M:326,L:331,XL:326,XXL:323}},
+  {name:"T-Shirt Gangster Print", color:"Multi", img:"gang1.jpg", prices:{S:331,M:336,L:326,XL:336,XXL:331}},
+  
+  // Formal shirts
+  {name:"formalshirt",color:"Black",img:"blackformaldress.jpg", prices:{S:499,M:501,L:501,XL:376,XXL:373}},
+  {name:"formalshirt",color:"Light grey",img:"lightgreyformal.jpg", prices:{S:369,M:339,L:339,XL:376,XXL:346}},
+  {name:"formalshirt",color:"Light blue",img:"skyblueformal.jpg", prices:{S:369,M:369,L:369,XL:376,XXL:376}},
+   {name:"formalshirt",color:"White",img:"whiteformaldress.jpg", prices:{S:367,M:501,L:501,XL:501,XXL:376}},
+    {name:"formalshirt",color:"Corol pink",img:"coralpinkformal.jpg", prices:{S:339,M:369,L:369,XL:376,XXL:376}},
+     {name:"formalshirt",color:"Dark pink",img:"pinkformal.jpg", prices:{S:369,M:369,L:369,XL:376,XXL:376}},
+      {name:"formalshirt",color:"Mustard",img:"mustardformal.jpg", prices:{S:339,M:339,L:369,XL:373,XXL:376}},
+       {name:"formalshirt",color:"Maroon",img:"maroonformal.jpg", prices:{S:369,M:350,L:350,XL:501,XXL:376}},
+  
+  // Shoes
+  {name:"shoes", color:"WHITE OGGY CORSAC", img:"whiteoggy.jpg", prices:{6:421,7:421,8:421,9:421,10:421,11:899}},
+  {name:"shoes", color:"SUMBAY CORSAC", img:"sumbay.jpg", prices:{6:421,7:421,8:421,9:421,10:421,11:899}},
+  {name:"shoes", color:"BRUTON BLUE WHITE", img:"brutonbluewhite.jpg", prices:{6:441,7:441,8:441,9:441,10:441,11:899}},
+{name:"shoes", color:"STIFRON BLACK FORMAL SHOES", img:"formalshoeblack.jpg", prices:{6:423,7:428,8:423,9:423,10:436,11:699}},
+];
+
+// LOAD PRODUCTS
+const grid = document.getElementById("productsGrid");
+const form = document.getElementById("orderForm");
+
+function showProducts(cat){
+  grid.innerHTML="";
+  products.filter(p => 
+    cat==="all" ? true :
+    p.name.toLowerCase().includes(cat.toLowerCase())
+  )
+  .forEach(p=>{
+    const d=document.createElement("div");
+    d.className="product";
+    d.innerHTML=`
+      <img src="${p.img}">
+      <h3>${p.name}</h3>
+      <p>${p.color}</p>
+      <button class='buy-btn'>Shop Now</button>`;
+    grid.appendChild(d);
+
+    d.querySelector(".buy-btn").onclick=()=>openForm(p);
+  });
+}
+
+showProducts("all");
+
+// CATEGORY CLICK
+document.querySelectorAll("#categories button").forEach(btn=>{
+  btn.onclick=()=>showProducts(btn.dataset.cat);
+});
+
+// DETECT TYPE
+function getProductType(product){
+  if(product.name.toLowerCase().includes("shoe")) return "shoe";
+  return "cloth";
+}
+
+// OPEN ORDER FORM
+function openForm(p){
+  shopSection.style.display="none";
+  form.style.display="block";
+
+  productName.value = p.name;
+  productColor.value = p.color;
+
+  form.dataset.prices = JSON.stringify(p.prices);
+
+  const type = getProductType(p);
+
+  if(type==="cloth"){
+    clothSizes.style.display="block";
+    shoeSizes.style.display="none";
+  } else {
+    clothSizes.style.display="none";
+    shoeSizes.style.display="block";
+  }
+
+  price.value = "";
+}
+
+clothSizes.onchange = ()=> {
+  const prices = JSON.parse(form.dataset.prices);
+  price.value = prices[clothSizes.value];
+};
+
+shoeSizes.onchange = ()=> {
+  const prices = JSON.parse(form.dataset.prices);
+  price.value = prices[shoeSizes.value];
+};
+</script>
+
+<!-- FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCpAIY_pkhgKyy2psqC5lxfqj3s-WUTbzc",
+  authDomain: "lootingspot-ad40d.firebaseapp.com",
+  projectId: "lootingspot-ad40d",
+  storageBucket: "lootingspot-ad40d.firebasestorage.app",
+  messagingSenderId: "589141400915",
+  appId: "1:589141400915:web:8f84d7bdbe93ee791255a6",
+  measurementId: "G-01C95M51B9"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+document.getElementById("orderForm").addEventListener("submit", async(e)=>{
+  e.preventDefault();
+
+  const orderData = {
+    product: productName.value,
+    color: productColor.value,
+    size:
+      clothSizes.style.display==="block" ? clothSizes.value :
+      shoeSizes.style.display==="block" ? shoeSizes.value : "No Size",
+    price: price.value,
+    name: name.value,
+    address: address.value,
+    phone: phone.value,
+    email: email.value,
+    payment: paymentMethod.value,
+    time: new Date().toISOString()
+  };
+
+  await addDoc(collection(db,"orders"), orderData);
+
+  alert("Order Saved Successfully!");
+  form.reset();
+  form.style.display="none";
+  shopSection.style.display="block";
+});
+</script>
+
+</body>
+</html>
